@@ -1,0 +1,548 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account profile containing PII (restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[+0-9\\-\\s]{7,24}$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["passenger", "driver"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "fullName", "phone", "role", "createdAt", "updatedAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Driver vehicle details, approval state, availability, and live coordinates.",
+      "type": "object",
+      "properties": {
+        "driverId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "vehicleType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "plateNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "maxSeats": {
+          "type": "integer",
+          "description": "Total passenger seats in the service vehicle (1-7)."
+        },
+        "availableSeats": {
+          "type": "integer",
+          "description": "Currently available passenger seats (0-7)."
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "suspended"]
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "governorateId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "currentLat": {
+          "type": "number"
+        },
+        "currentLng": {
+          "type": "number"
+        },
+        "locationUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "driverId",
+        "fullName",
+        "vehicleType",
+        "plateNumber",
+        "maxSeats",
+        "availableSeats",
+        "approvalStatus",
+        "isAvailable",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrator registry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedBy", "createdAt"]
+    },
+    "Region": {
+      "title": "Region",
+      "description": "Palestinian governorate, city, village, or shared-taxi station reference entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "nameAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "governorateAr": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": ["governorate", "city", "town", "village", "station"]
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "nameAr", "nameEn", "governorateAr", "type", "lat", "lng", "isActive", "createdAt", "updatedAt"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Shared taxi (Serevis) ride booking and lifecycle record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passengerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passengerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "driverId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "driverName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "driverPhone": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "vehicleType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "plateNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "governorateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "originName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "originLat": {
+          "type": "number"
+        },
+        "originLng": {
+          "type": "number"
+        },
+        "destinationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "destLat": {
+          "type": "number"
+        },
+        "destLng": {
+          "type": "number"
+        },
+        "seatsRequested": {
+          "type": "integer",
+          "description": "Number of seats requested (1-7)."
+        },
+        "scheduledTime": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "estimatedFare": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected", "in_progress", "completed", "cancelled"]
+        },
+        "driverLat": {
+          "type": "number"
+        },
+        "driverLng": {
+          "type": "number"
+        },
+        "driverLocationUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rejectedByDriverIds": {
+          "type": "array",
+          "description": "Bounded list (max 20) of drivers who declined."
+        },
+        "cancellationReason": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "passengerId",
+        "passengerName",
+        "governorateId",
+        "originName",
+        "originLat",
+        "originLng",
+        "destinationName",
+        "destLat",
+        "destLng",
+        "seatsRequested",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RideContact": {
+      "title": "RideContact",
+      "description": "Isolated PII contact subdocument for an active ride (only readable by passenger, assigned driver, and admin).",
+      "type": "object",
+      "properties": {
+        "passengerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passengerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24,
+          "pattern": "^[+0-9\\-\\s]{7,24}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["passengerId", "passengerPhone", "createdAt", "updatedAt"]
+    },
+    "RideRequestBoard": {
+      "title": "RideRequestBoard",
+      "description": "Non-PII open dispatch mirror for pending ride requests visible to active drivers.",
+      "type": "object",
+      "properties": {
+        "rideId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "passengerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "governorateId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "originName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "originLat": {
+          "type": "number"
+        },
+        "originLng": {
+          "type": "number"
+        },
+        "destinationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "destLat": {
+          "type": "number"
+        },
+        "destLng": {
+          "type": "number"
+        },
+        "seatsRequested": {
+          "type": "integer"
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "estimatedFare": {
+          "type": "number"
+        },
+        "scheduledTime": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "closed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "rideId",
+        "passengerId",
+        "governorateId",
+        "originName",
+        "originLat",
+        "originLng",
+        "destinationName",
+        "destLat",
+        "destLng",
+        "seatsRequested",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Real-time user notification for ride and driver approval events.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rideId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ride_created",
+            "ride_accepted",
+            "ride_rejected",
+            "ride_started",
+            "ride_completed",
+            "ride_cancelled",
+            "driver_approved",
+            "driver_suspended"
+          ]
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "recipientId", "title", "body", "type", "isRead", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles with PII isolated to owner and admin."
+    },
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/Driver" },
+      "description": "Driver profiles, vehicle details, approval state, and availability."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized administrator registry."
+    },
+    "/regions/{regionId}": {
+      "schema": { "$ref": "#/entities/Region" },
+      "description": "Reference Palestinian governorates, towns, villages, and taxi stations."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/Ride" },
+      "description": "Shared taxi rides and status lifecycle."
+    },
+    "/rides/{rideId}/contact/{contactId}": {
+      "schema": { "$ref": "#/entities/RideContact" },
+      "description": "Isolated passenger phone contact subcollection for matched rides."
+    },
+    "/ride_requests/{rideId}": {
+      "schema": { "$ref": "#/entities/RideRequestBoard" },
+      "description": "Non-PII pending ride dispatch board."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped notifications."
+    }
+  }
+}

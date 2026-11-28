@@ -1,0 +1,10 @@
+{
+  "name": "Taxi Plus Palestine",
+  "description": "منصة Taxi Plus Palestine لإدارة وحجز رحلات التكسي المشترك (السرفيس) داخل فلسطين مع لوحات للراكب والسائق والإدارة وخرائط OpenStreetMap.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

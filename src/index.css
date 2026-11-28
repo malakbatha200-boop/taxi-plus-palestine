@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --navy-950: #08152b;
+    --navy-900: #0b1d3a;
+    --navy-800: #132c54;
+    --navy-700: #1e3d6f;
+    --gold-600: #9a6f10;
+    --gold-500: #c59627;
+    --gold-400: #d9b14e;
+    --gold-100: #fbf6e8;
+    --canvas: #f6f8fc;
+  }
+
+  html {
+    direction: rtl;
+    font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--canvas);
+    color: #0f1f3d;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    transition-duration: 180ms;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #c59627;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Official Navy & Gold hero subtle architectural grid */
+.navy-official-panel {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(217, 177, 78, 0.14), transparent 46%),
+    radial-gradient(circle at 88% 85%, rgba(30, 61, 111, 0.55), transparent 52%),
+    linear-gradient(145deg, #08152b 0%, #0b1d3a 55%, #12294d 100%);
+}
+
+/* Leaflet map container RTL safety */
+.leaflet-container {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  z-index: 1;
+}
+
+.leaflet-popup-content {
+  direction: rtl;
+  text-align: right;
+}
